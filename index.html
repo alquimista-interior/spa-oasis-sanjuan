@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0C1511">
 
-    <title>OASIS SPA | Conectá con tu mejor versión · San Juan, Argentina</title>
+    <title>Oasis Spa oscuro</title>
+    <meta name="claude:search" content="Sitio web de un spa en San Juan, Argentina, en versión oscura. Fondo verde casi negro, dorado del logo y secciones en marfil. Muestra una carta de servicios individuales con precios, circuitos de spa para una, dos o hasta cuatro personas con sus estaciones, rituales especiales, promociones y tarjetas de regalo, con botones que abren WhatsApp con un mensaje según lo elegido.">
     <meta name="description" content="Spa en Desamparados, San Juan. Aliviá el dolor y el estrés con masoterapia, hidromasaje con espuma, sauna húmedo con eucalipto, termomasaje Nuga, circuitos y tarjetas de regalo.">
     <meta name="keywords" content="Oasis Spa, Spa San Juan, Masoterapia San Juan, Sauna húmedo eucalipto, Hidromasaje con espuma, Termomasaje Nuga, Circuitos de Spa, Tarjetas de Regalo San Juan">
     <meta name="author" content="Oasis Spa">
@@ -16,8 +17,8 @@
     <meta property="og:description" content="Desconectá del afuera. Reconectá con vos. Servicios, circuitos, precios y tarjetas de regalo en San Juan.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_AR">
-    <!-- Al publicar, descomentá y poné la URL ABSOLUTA (WhatsApp la usa para la vista previa del link):
-    <meta property="og:image" content="https://TU-DOMINIO/assets/img/og.jpg"> -->
+    <meta property="og:url" content="https://alquimista-interior.github.io/spa-oasis-sanjuan/">
+    <meta property="og:image" content="https://alquimista-interior.github.io/spa-oasis-sanjuan/assets/img/og.jpg">
 
     <script type="application/ld+json">
 {
@@ -103,6 +104,21 @@
         .btn-linea-tinta { border-color: var(--tinta); color: var(--tinta); }
         .btn-linea-tinta:hover { background: var(--tinta); color: var(--marfil); }
 
+        /* Atajos del inicio: llevan a cada sección */
+        .atajos { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .atajos a { display: inline-flex; align-items: center; min-height: 2.6rem; padding: .35rem 1.05rem; border: 1px solid rgba(208,169,50,.35);
+                    border-radius: 999px; color: var(--marfil); font-size: .95rem; transition: background-color .2s, border-color .2s, color .2s; }
+        .atajos a:hover { background: rgba(208,169,50,.14); border-color: var(--oro); color: var(--oro-claro); }
+        #rituales { scroll-margin-top: 4.5rem; }
+
+        /* Selector de duración (masoterapia), sobre fondo marfil */
+        .opcion-duracion { position: relative; }
+        .opcion-duracion input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        .opcion-duracion span { display: inline-flex; align-items: center; min-height: 2.6rem; padding: .35rem 1.1rem; border: 1px solid rgba(23,32,26,.4);
+                                border-radius: 999px; color: var(--tinta); font-size: .95rem; transition: background-color .2s, color .2s; }
+        .opcion-duracion input:checked + span { background: var(--tinta); color: var(--marfil); border-color: var(--tinta); font-weight: 500; }
+        .opcion-duracion input:focus-visible + span { outline: 2px solid var(--tinta); outline-offset: 3px; }
+
         :focus-visible { outline: 2px solid var(--oro-claro); outline-offset: 3px; }
         .sobre-marfil :focus-visible { outline-color: var(--tinta); }
 
@@ -172,8 +188,7 @@
                 ritualEclipse:        { archivo: "assets/img/ritual-eclipse.jpg", alt: "Imagen ilustrativa de un eclipse dorado dentro de un arco, con piedras de jade y velas sobre escalones de mármol" }
             },
 
-            // Las listas de contraindicaciones de cada servicio son BORRADORES (la del sauna es de la dueña, el resto es lo habitual del rubro).
-            // Las valida un profesional antes de publicar. Nuga: confirmar con el manual del fabricante.
+            // Listas de contraindicaciones: todas son las definitivas de la dueña.
             textoPrecauciones: "Si alguna te aplica, si tomás medicación para la presión o el corazón, o si el dolor es fuerte, persistente o viene de una lesión, consultá a tu médico y escribinos antes de reservar.",
             textoPrecaucionesGeneral: "Si estás embarazada, tomás medicación, tenés una lesión reciente o alguna condición de salud, consultá a tu médico y escribinos antes de reservar.",
 
@@ -181,33 +196,41 @@
                 general: "Hola Oasis Spa, quisiera hacer una consulta.",
                 regalo: "Hola, quisiera consultar por una tarjeta de regalo.",
                 ubicacion: "Hola Oasis Spa, quisiera consultar la dirección exacta y los horarios disponibles.",
-                coaching: "Hola, quisiera recibir información sobre las propuestas de coaching holístico y desarrollo personal.",
+                coaching: "Hola, quisiera información sobre las sesiones de coaching holístico.",
+                taller: "Hola, quisiera información sobre el Taller del Niño Interno.",
                 ayudaCircuito: "Hola, quisiera que me ayuden a elegir un circuito."
             },
 
             servicios: [
                 { id: "masoterapia", nombre: "Masoterapia relajante descontracturante con técnicas de digitopuntura", precio: "$35.000", duracion: "", imagenKey: "servicioMasoterapia",
-                  descripcion: "Para el dolor de espalda, cuello y hombros que se juntó de tanto estrés. Las manos deshacen las contracturas y, mientras tanto, la cabeza se va apagando. Salís aliviada, liviana y lista para seguir con tu día.",
-                  contraindicaciones: ["Fiebre o enfermedad infecciosa", "Heridas, quemaduras o infecciones en la piel de la zona", "Trombosis o várices agudas", "Embarazo", "Tumores", "Lesión o fractura reciente"],
-                  whatsappMensaje: "Hola, quisiera consultar por una sesión de masoterapia." },
-                { id: "hidromasaje", nombre: "Hidromasaje con espuma", precio: "$40.000", duracion: "", imagenKey: "servicioHidromasaje",
-                  descripcion: "Te metés en el agua caliente y el cuerpo entiende solo. Los chorros trabajan la tensión y el estrés se va yendo, de a poco. Es puro placer, y salís relajada de verdad.",
+                  // Duraciones a elección. opcionInicial = la que aparece marcada (debe coincidir con precio y whatsappMensaje).
+                  opcionInicial: 1,
+                  opciones: [
+                      { duracion: "30 minutos", precio: "$30.000", whatsappMensaje: "Hola, quisiera consultar por una sesión de masoterapia de 30 minutos." },
+                      { duracion: "1 hora", precio: "$35.000", whatsappMensaje: "Hola, quisiera consultar por una sesión de masoterapia de 1 hora." },
+                      { duracion: "1 hora y media", precio: "$55.000", whatsappMensaje: "Hola, quisiera consultar por una sesión de masoterapia de 1 hora y media." }
+                  ],
+                  descripcion: "Para el dolor de espalda, cuello y hombros que se juntó de tanto estrés. Las manos deshacen las contracturas y, mientras tanto, la cabeza se va apagando. Salís con alivio, el cuerpo liviano y ganas de seguir con tu día.",
+                  contraindicaciones: ["Fiebre o procesos infecciosos.", "Trombosis, flebitis o sospecha de coágulos.", "Heridas abiertas, quemaduras o infecciones en la piel.", "Inflamaciones agudas o traumatismos recientes.", "Fracturas recientes.", "Embarazo de riesgo (requiere autorización médica).", "Enfermedades cardiovasculares graves o hipertensión no controlada.", "Cáncer o tratamiento oncológico en curso (requiere autorización del médico tratante)."], // DEFINITIVA
+                  whatsappMensaje: "Hola, quisiera consultar por una sesión de masoterapia de 1 hora." },
+                { id: "hidromasaje", nombre: "Hidromasaje con espuma", precio: "$40.000", duracion: "1 hora", imagenKey: "servicioHidromasaje",
+                  descripcion: "Te metés en el agua caliente y el cuerpo entiende solo. Los chorros trabajan la tensión y el estrés se va yendo, de a poco. Es puro placer, y salís con el cuerpo suelto de verdad.",
                   contraindicaciones: ["Enfermedades cardiovasculares descompensadas.", "Hipertensión o hipotensión no controladas.", "Embarazo.", "Fiebre o infecciones activas.", "Heridas abiertas o lesiones cutáneas sin cicatrizar.", "Infecciones contagiosas de la piel.", "Trombosis o sospecha de trombosis."], // DEFINITIVA
                   whatsappMensaje: "Hola, quisiera consultar por una sesión de hidromasaje con espuma." },
                 { id: "sauna", nombre: "Sauna húmedo con esencia de eucalipto", precio: "$40.000", duracion: "1 hora", imagenKey: "servicioSauna",
                   descripcion: "Una hora de calor húmedo y aroma a eucalipto para soltar la tensión y respirar hondo. Salís con el cuerpo tibio y la cabeza despejada.",
                   contraindicaciones: ["Enfermedades cardiovasculares no controladas.", "Hipertensión arterial no controlada.", "Hipotensión arterial frecuente o severa.", "Embarazo.", "Fiebre, infecciones o estados gripales.", "Deshidratación.", "Consumo reciente de alcohol.", "Alteraciones de la regulación de la temperatura corporal.", "Antecedentes de desmayos o intolerancia al calor."], // DEFINITIVA
                   whatsappMensaje: "Hola, quisiera consultar por el sauna húmedo con esencia de eucalipto." },
-                { id: "termomasaje-nuga", nombre: "Termomasaje Nuga", precio: "$30.000", precioSecundario: "Sesión doble: $50.000", duracion: "", imagenKey: "servicioNuga",
+                { id: "termomasaje-nuga", nombre: "Termomasaje Nuga", precio: "$30.000", precioSecundario: "Sesión doble: $50.000", duracion: "40 minutos", imagenKey: "servicioNuga",
                   descripcion: "Te acostás y el rodillo de jade recorre tu columna con calor infrarrojo. Alivia la espalda cargada y te deja el cuerpo blando.",
-                  contraindicaciones: ["Problemas cardiovasculares", "Presión alta o baja sin controlar", "Fiebre", "Embarazo", "Tumores", "Inflamaciones agudas", "Marcapasos o implantes electrónicos", "Cirugía o fractura de columna reciente"],
+                  contraindicaciones: ["Embarazo.", "Fiebre o procesos infecciosos.", "Trombosis, flebitis o problemas circulatorios graves.", "Cáncer o tratamiento oncológico en curso (requiere autorización expresa del médico oncólogo).", "Hemorragias o trastornos de coagulación.", "Heridas, quemaduras o lesiones en la zona de aplicación.", "Inflamaciones agudas.", "Osteoporosis severa o fracturas recientes.", "Marcapasos u otros dispositivos médicos implantados (requiere consulta médica).", "Alteraciones de la sensibilidad térmica o dificultad para percibir el calor."], // DEFINITIVA
                   whatsappMensaje: "Hola, quisiera consultar por una sesión de termomasaje Nuga." },
                 { id: "limpieza-facial", nombre: "Limpieza facial y máscara LED", precio: "$30.000", duracion: "", imagenKey: "servicioFacial",
                   descripcion: "Un momento dedicado al cuidado del rostro. Una limpieza facial acompañada de máscara LED, pensada para complementar tu rutina de cuidado de la piel.",
                   whatsappMensaje: "Hola, quisiera consultar por limpieza facial + máscara LED." },
-                { id: "ventosas", nombre: "Ventosas", precio: "$20.000", duracion: "", imagenKey: "servicioVentosas",
+                { id: "ventosas", nombre: "Ventosas", precio: "$20.000", duracion: "20 minutos", imagenKey: "servicioVentosas",
                   descripcion: "Para esos nudos de cuello y espalda que no se van con nada. Alivio puntual, con marcas circulares que desaparecen en unos días.",
-                  contraindicaciones: ["Anticoagulantes o problemas de coagulación", "Heridas, quemaduras o infecciones en la zona", "Trombosis o várices en la zona", "Piel muy fina o sensible", "Fiebre", "Embarazo", "Tumores"],
+                  contraindicaciones: ["Trombosis, flebitis o trastornos de coagulación.", "Uso de anticoagulantes o tendencia a hemorragias.", "Heridas abiertas, quemaduras o infecciones cutáneas.", "Várices pronunciadas en la zona de aplicación.", "Fragilidad capilar importante.", "Inflamaciones agudas o traumatismos recientes.", "Fiebre o procesos infecciosos.", "Embarazo (evitar abdomen y zona lumbar; requiere evaluación previa).", "Cáncer o tratamiento oncológico en curso (requiere autorización del médico tratante)."], // DEFINITIVA
                   whatsappMensaje: "Hola, quisiera consultar por una sesión con ventosas." }
             ],
 
@@ -217,7 +240,7 @@
                   descripcion: "Tres horas para soltar el dolor y el estrés que traés encima. Agua, calor, camilla y masaje: te relajás de a poco y recargás las baterías. Salís con el cuerpo liviano y la cabeza clara.",
                   idealPara: "el día en que querés dedicarte entero a vos. Es el regalo para alguien que lo necesita de verdad.",
                   incluye: ["Hidromasaje", "Sauna", "Termomasaje", "Masoterapia"],
-                  precioIndividual: "$115.000", precioParejas: "", // vacío = se muestra "A consultar"
+                  precioIndividual: "$115.000", precioParejas: "$215.000", // vacío = se muestra "A consultar"
                   whatsappIndividual: "Hola, quisiera información sobre el circuito Renacer Real individual.",
                   whatsappParejas: "Hola, quisiera información y tarifa del circuito Renacer Real para dos personas.",
                   whatsappGrupo: "Hola, quisiera información y tarifa del circuito Renacer Real para un grupo de 3 o 4 personas." },
@@ -322,11 +345,18 @@
             <div class="lg:col-span-7">
                 <h1 id="t-inicio" class="titulo-hero text-marfil">Conectá con tu mejor versión.</h1>
                 <p class="mt-6 text-[1.35rem] leading-snug text-oro-claro font-display max-w-xl">Desconectá del afuera. Reconectá con vos.</p>
-                <p class="mt-5 text-bruma text-[1.075rem] max-w-xl">Aliviá el dolor, soltá el estrés y recargá energía. Cuando el cuerpo descansa, se nota. Con turno previo y atención personalizada, para una, dos o hasta 4 personas.</p>
+                <p class="mt-5 text-bruma text-[1.075rem] max-w-xl">Aliviá el dolor, soltá el estrés y recargá energía. Cuando el cuerpo descansa, se nota. Con turno previo y atención personalizada, para una, dos o hasta cuatro personas.</p>
                 <div class="mt-9 flex flex-col sm:flex-row gap-3 sm:items-center">
                     <a data-wa="mensajes.general" class="btn btn-oro">Reservá tu experiencia</a>
-                    <a href="#circuitos" class="btn btn-linea">Ver circuitos</a>
+                    <a href="#regalos" class="btn btn-linea">Tarjeta de regalo</a>
                 </div>
+                <nav class="atajos mt-6" aria-label="Ir a una sección">
+                    <a href="#servicios">Servicios</a>
+                    <a href="#circuitos">Circuitos</a>
+                    <a href="#rituales">Rituales</a>
+                    <a href="#promociones">Promociones</a>
+                    <a href="#ubicacion">Ubicación</a>
+                </nav>
                 <p id="linea-desde" class="mt-6 text-bruma text-[0.95rem]"></p>
             </div>
 
@@ -366,7 +396,7 @@
             <div class="grid lg:grid-cols-12 gap-8 items-end">
                 <div class="lg:col-span-7">
                     <h2 id="t-circuitos" class="titulo-seccion text-marfil">Circuitos de spa</h2>
-                    <p class="mt-4 text-bruma text-[1.075rem] max-w-xl">Varias estaciones en un solo turno, para una persona, en pareja o en grupo de hasta 4 personas. Elegí según el tiempo que tenés y lo que necesita tu cuerpo hoy.</p>
+                    <p class="mt-4 text-bruma text-[1.075rem] max-w-xl">Varias estaciones en un solo turno, para una persona, en pareja o en grupo de hasta cuatro personas. Elegí según el tiempo que tenés y lo que necesita tu cuerpo hoy.</p>
                 </div>
                 <div class="lg:col-span-5 lg:justify-self-end">
                     <p class="text-bruma text-[0.975rem]">¿No sabés cuál elegir?</p>
@@ -388,7 +418,7 @@
             </div>
 
             <!-- Rituales -->
-            <div class="mt-20 pt-16 border-t border-oro/30">
+            <div id="rituales" class="mt-20 pt-16 border-t border-oro/30">
                 <h3 class="titulo-medio text-marfil">Rituales especiales</h3>
                 <p class="mt-3 text-bruma text-[1.075rem] max-w-xl">Combinaciones puntuales de sauna, masoterapia, termomasaje y ventosas.</p>
 
@@ -405,7 +435,7 @@
                                 <p class="mt-2 text-marfil">Sauna y masoterapia</p>
                             </div>
                             <p data-bind="ritualesEspeciales.packFenix.opciones.0.precio" class="font-display text-[2rem] leading-none text-oro-claro"></p>
-                            <a data-wa="ritualesEspeciales.packFenix.opciones.0.whatsappMensaje" class="btn btn-oro mt-auto">Consultar opción 1</a>
+                            <a data-wa="ritualesEspeciales.packFenix.opciones.0.whatsappMensaje" class="btn btn-oro mt-auto" aria-label="Reservá el Pack Fénix, opción 1">Reservá tu experiencia</a>
                         </div>
                         <div class="border border-oro/60 p-5 flex flex-col gap-4">
                             <div>
@@ -413,7 +443,7 @@
                                 <p class="mt-2 text-marfil">Sauna, masoterapia y termomasaje</p>
                             </div>
                             <p data-bind="ritualesEspeciales.packFenix.opciones.1.precio" class="font-display text-[2rem] leading-none text-oro-claro"></p>
-                            <a data-wa="ritualesEspeciales.packFenix.opciones.1.whatsappMensaje" class="btn btn-oro mt-auto">Consultar opción 2</a>
+                            <a data-wa="ritualesEspeciales.packFenix.opciones.1.whatsappMensaje" class="btn btn-oro mt-auto" aria-label="Reservá el Pack Fénix, opción 2">Reservá tu experiencia</a>
                         </div>
                     </div>
                     </div>
@@ -424,7 +454,7 @@
                     <div class="lg:col-span-7">
                         <p class="text-oro text-[0.95rem]">Trabajo corporal integral, 1 hora 40 minutos</p>
                         <h4 id="t-eclipse" class="font-display text-3xl sm:text-4xl text-marfil mt-2 tracking-wide">RITUAL ECLIPSE</h4>
-                        <p class="mt-4 text-bruma text-lg max-w-prose">Distensión profunda para la espalda cargada. Masaje, calor infrarrojo y ventosas trabajan juntos para aliviar el dolor y el estrés. Salís liviana y lista para seguir.</p>
+                        <p class="mt-4 text-bruma text-lg max-w-prose">Distensión profunda para la espalda cargada. Masaje, calor infrarrojo y ventosas trabajan juntos para aliviar el dolor y el estrés. Salís con la espalda liviana y energía para seguir.</p>
                         <ul class="flex flex-wrap gap-2 mt-6" aria-label="Incluye">
                             <li class="estacion estacion-si"><span aria-hidden="true">✓</span>Masoterapia</li>
                             <li class="estacion estacion-si"><span aria-hidden="true">✓</span>Termomasaje</li>
@@ -435,7 +465,7 @@
                                 <p class="text-bruma text-[0.95rem]">Valor del ritual</p>
                                 <p data-bind="ritualesEspeciales.ritualEclipse.precio" class="font-display text-[2rem] leading-none text-oro-claro mt-1"></p>
                             </div>
-                            <a data-wa="ritualesEspeciales.ritualEclipse.whatsappMensaje" class="btn btn-oro">Consultar</a>
+                            <a data-wa="ritualesEspeciales.ritualEclipse.whatsappMensaje" class="btn btn-oro">Reservá tu experiencia</a>
                         </div>
                     </div>
                 </article>
@@ -455,7 +485,7 @@
                         <p class="mt-4 text-bruma text-[1.075rem] max-w-md">Disfrutá un 10% de descuento en circuitos de spa en turnos de lunes a viernes, de 10:00 a 12:00 hs.</p>
                         <p class="mt-5 text-bruma text-[0.95rem] border-t border-white/15 pt-4 max-w-md">Rige para Renacer Real, Nuevo Amanecer, Oasis Urbano y Nubes de Relajación. No aplica a servicios individuales ni a rituales especiales, y no se acumula con otras promociones.</p>
                     </div>
-                    <a data-wa="promocionVigente.whatsappMensaje" class="btn btn-oro self-start">Consultar turno con descuento</a>
+                    <a data-wa="promocionVigente.whatsappMensaje" class="btn btn-oro self-start">Reservá tu experiencia</a>
                 </div>
                 <div class="lg:col-span-5 bg-marfil-2 border border-tinta/15 p-7 sm:p-10 flex flex-col justify-between gap-8">
                     <div>
@@ -463,7 +493,7 @@
                         <p class="font-display text-oro-tinta text-[1.5rem] mt-3">Domingos de 15:00 a 19:00 hs</p>
                         <p class="mt-4 text-tinta-suave text-[1.075rem]">Los domingos trabajamos solo con reserva previa. La tarifa especial corresponde a los circuitos de spa, no a los servicios individuales. Consultanos disponibilidad y valores vigentes.</p>
                     </div>
-                    <a data-wa="domingosEspeciales.whatsappMensaje" class="btn btn-tinta self-start">Consultar valores de domingo</a>
+                    <a data-wa="domingosEspeciales.whatsappMensaje" class="btn btn-tinta self-start">Reservá tu experiencia</a>
                 </div>
             </div>
         </div>
@@ -481,7 +511,7 @@
                         </div>
                         <img src="assets/img/logo-emblema.webp" alt="" aria-hidden="true" width="500" height="459" class="h-16 w-auto -mt-1" loading="lazy">
                     </div>
-                    <p class="font-display text-[1.25rem] leading-snug text-oro-claro max-w-[16rem]">Un regalo especial merece una experiencia especial</p>
+                    <p class="font-display text-[1.25rem] leading-snug text-oro-claro max-w-[16rem]">Regalale su mejor versión.</p>
                     <div class="flex justify-between items-end text-[0.9rem] text-bruma border-t border-oro/30 pt-3">
                         <span>Servicio o circuito a elección</span>
                         <span class="text-oro">Digital o impresa</span>
@@ -500,6 +530,7 @@
                     <div class="py-4 border-b border-oro/30"><dt class="font-display text-xl text-marfil">Turnos por WhatsApp</dt><dd class="text-bruma text-[0.975rem] mt-1">Coordinamos el turno con quien recibe la tarjeta.</dd></div>
                 </dl>
                 <p class="mt-5 text-bruma text-[0.975rem] max-w-xl"><span class="text-oro">Vigencia:</span> 15 días desde el día en que se entrega la tarjeta a quien la recibe. El último día de ese plazo es el límite para solicitar o reservar el turno, que puede ser para otro día u otra semana.</p>
+                <p class="mt-3 text-bruma text-[0.975rem] max-w-xl"><span class="text-oro">Medios de pago:</span> efectivo, transferencia y tarjeta de crédito.</p>
                 <a data-wa="mensajes.regalo" class="btn btn-oro mt-9">Pedir tarjeta de regalo por WhatsApp</a>
             </div>
         </div>
@@ -516,6 +547,7 @@
                     <div><dt class="font-display text-xl text-tinta">Dirección</dt><dd id="dato-direccion" class="text-tinta-suave mt-1"></dd></div>
                     <div><dt class="font-display text-xl text-tinta">Horarios</dt><dd id="dato-horarios" class="text-tinta-suave mt-1"></dd></div>
                     <div><dt class="font-display text-xl text-tinta">WhatsApp</dt><dd class="mt-1"><a id="dato-telefono" data-wa="mensajes.general" class="text-tinta underline underline-offset-4 decoration-oro-tinta"></a></dd></div>
+                    <div><dt class="font-display text-xl text-tinta">Medios de pago</dt><dd class="text-tinta-suave mt-1">Efectivo, transferencia y tarjeta de crédito.</dd></div>
                 </dl>
                 <div class="mt-9 flex flex-col sm:flex-row gap-3">
                     <a id="link-maps" target="_blank" rel="noopener noreferrer" class="hidden btn btn-linea-tinta">Cómo llegar</a>
@@ -532,14 +564,27 @@
     </section>
 
     <!-- COACHING (propuesta aparte) -->
-    <section id="desarrollo-personal" class="bg-noche border-t border-oro/20 py-14" aria-labelledby="t-coaching">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <section id="desarrollo-personal" class="bg-noche border-t border-oro/20 py-20 lg:py-28" aria-labelledby="t-coaching">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="max-w-2xl">
-                <p class="text-bruma text-[0.95rem]">Propuesta aparte del spa</p>
-                <h2 id="t-coaching" class="font-display text-[1.8rem] sm:text-[2.1rem] text-marfil mt-1">También podés trabajar tu bienestar desde adentro.</h2>
-                <p class="mt-3 text-bruma">El bienestar no se limita al cuerpo. A través de espacios de reflexión, autoconocimiento y desarrollo personal, podés explorar nuevas formas de comprenderte y relacionarte con vos mismo.</p>
+                <p class="text-oro text-[0.95rem]">Propuesta aparte del spa</p>
+                <h2 id="t-coaching" class="titulo-seccion text-marfil mt-2">A veces el estrés no está en la espalda.</h2>
+                <p class="mt-4 text-bruma text-[1.075rem]">El masaje afloja la contractura. Si a la semana vuelve igual, puede que lo que la arma esté más adentro: una exigencia de años, algo que nunca se dijo, una historia que empezó de chico. Para eso hay otro trabajo, más lento y más hondo.</p>
             </div>
-            <a data-wa="mensajes.coaching" class="btn btn-linea self-start md:self-center shrink-0">Conocer las propuestas</a>
+            <div class="mt-10 grid md:grid-cols-2 gap-5">
+                <div class="border border-oro/30 p-6 sm:p-9 flex flex-col gap-4">
+                    <p class="text-oro text-[0.95rem]">Sesiones individuales</p>
+                    <h3 class="font-display text-3xl text-marfil">Coaching holístico</h3>
+                    <p class="text-bruma text-lg">Un espacio de a dos para mirar de dónde viene la presión y qué hacés con ella. Trabajamos con la palabra, con lo que dice el cuerpo y con lo que aparece en el momento.</p>
+                    <a data-wa="mensajes.coaching" class="btn btn-linea self-start mt-auto">Consultar por las sesiones</a>
+                </div>
+                <div class="border border-oro/30 p-6 sm:p-9 flex flex-col gap-4">
+                    <p class="text-oro text-[0.95rem]">Online, en vivo</p>
+                    <h3 class="font-display text-3xl text-marfil">Taller del Niño Interno</h3>
+                    <p class="text-bruma text-lg">Cuatro encuentros por Google Meet para volver a mirar al chico o la chica que fuiste, y reconocer qué de esa historia todavía decide por vos.</p>
+                    <a data-wa="mensajes.taller" class="btn btn-linea self-start mt-auto">Consultar por el taller</a>
+                </div>
+            </div>
         </div>
     </section>
     </main>
@@ -621,9 +666,11 @@
                         <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                             <h3 class="font-display text-[1.45rem] sm:text-[1.85rem] leading-tight text-tinta basis-full sm:basis-auto">${s.nombre}</h3>
                             <span class="leader hidden sm:block" aria-hidden="true"></span>
-                            <span class="font-display text-[1.45rem] sm:text-[1.85rem] leading-tight text-oro-tinta sm:text-tinta whitespace-nowrap">${s.precio}</span>
+                            <span id="precio-${s.id}" class="font-display text-[1.45rem] sm:text-[1.85rem] leading-tight text-oro-tinta sm:text-tinta whitespace-nowrap">${s.precio}</span>
                         </div>
                         ${meta ? `<p class="mt-1 flex flex-wrap gap-x-4 text-oro-tinta text-[0.95rem] font-medium">${meta}</p>` : ''}
+                        ${s.opciones ? `<fieldset class="mt-3 flex flex-wrap gap-2"><legend class="sr-only">Duración de la sesión</legend>${s.opciones.map((o, j) =>
+                            `<label class="opcion-duracion"><input type="radio" name="dur-${s.id}" value="${j}" ${j === s.opcionInicial ? 'checked' : ''}><span>${o.duracion}</span></label>`).join('')}</fieldset>` : ''}
                         <p class="mt-3 text-tinta-suave text-[1.05rem] max-w-prose">${s.descripcion}</p>
                         <details class="mt-4 max-w-prose">
                             <summary class="inline-block text-oro-tinta text-[0.95rem] font-medium py-1">Contraindicaciones y recomendaciones</summary>
@@ -632,10 +679,20 @@
                                 <p class="${s.contraindicaciones ? 'mt-3' : ''}">${s.contraindicaciones ? D.textoPrecauciones : D.textoPrecaucionesGeneral}</p>
                             </div>
                         </details>
-                        <a href="${waUrl(s.whatsappMensaje)}" target="_blank" rel="noopener noreferrer" class="btn btn-linea-tinta mt-5">Consultar por WhatsApp</a>
+                        <a id="btn-${s.id}" href="${waUrl(s.whatsappMensaje)}" target="_blank" rel="noopener noreferrer" class="btn btn-linea-tinta mt-5" aria-label="Reservá ${s.nombre} por WhatsApp">Reservá tu experiencia</a>
                     </div>
                 </li>`;
             }).join('');
+
+            // Al elegir otra duración cambian el precio y el mensaje de WhatsApp
+            D.servicios.forEach(s => {
+                if (!s.opciones) return;
+                document.querySelectorAll(`input[name="dur-${s.id}"]`).forEach(r => r.addEventListener('change', () => {
+                    const o = s.opciones[Number(r.value)];
+                    document.getElementById(`precio-${s.id}`).textContent = o.precio;
+                    document.getElementById(`btn-${s.id}`).href = waUrl(o.whatsappMensaje);
+                }));
+            });
         }
 
         const ESTACIONES = ["Hidromasaje", "Sauna", "Termomasaje", "Masoterapia"];
@@ -652,10 +709,10 @@
             if (personas === 2) {
                 const total = numero(c.precioParejas);
                 return { etiqueta: 'Para 2 personas, valor total', precio: c.precioParejas, boton: 'Reservar para 2 personas', mensaje: c.whatsappParejas,
-                    otros: 'El placer de relajarse en compañía, en pareja o con una amiga. ' + (total ? `Equivale a ${fmtPesos(total / 2)} por persona.` : 'Consultanos la tarifa para dos personas.') };
+                    otros: 'El placer de relajarse en compañía: en pareja, con una amistad o con quien quieras. ' + (total ? `Equivale a ${fmtPesos(total / 2)} por persona.` : 'Consultanos la tarifa para dos personas.') };
             }
             if (personas === 3) return { etiqueta: 'Grupo de 3 o 4 personas', precio: '', boton: 'Consultar tarifa para el grupo', mensaje: c.whatsappGrupo,
-                otros: 'Para compartir un día de descanso. Cada persona que se suma tiene descuento. Podemos atender hasta 4 personas.' };
+                otros: 'Para compartir un día de descanso. Cada persona que se suma tiene descuento. Podemos atender hasta cuatro personas.' };
             const sep = valorPorSeparado(c), ahorro = sep - numero(c.precioIndividual);
             return { etiqueta: 'Para 1 persona', precio: c.precioIndividual, boton: 'Reservar para 1 persona', mensaje: c.whatsappIndividual,
                 otros: ahorro > 0 ? `Por separado, las estaciones suman ${fmtPesos(sep)}. Con el circuito ahorrás ${fmtPesos(ahorro)}.` : '' };
