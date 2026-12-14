@@ -1,0 +1,12 @@
+/* Fuente de los estilos. Para regenerar assets/css/oasis.css (ver README.md):
+   npx @tailwindcss/cli -i tailwind/entrada.css -o assets/css/oasis.css --minify */
+@import "tailwindcss";
+@source "../index.html";
+
+@theme {
+  --color-noche: #0C1511; --color-noche-hondo: #070C09; --color-musgo: #15231B; --color-musgo-2: #1D2F25;
+  --color-oro: #D0A932; --color-oro-claro: #FAE16F; --color-oro-tinta: #7A5C0E;
+  --color-marfil: #F5F0E4; --color-marfil-2: #EBE4D1; --color-tinta: #17201A; --color-tinta-suave: #4A5143;
+  --color-bruma: #B7BFB0; --color-brasa: #E8552B; --color-whatsapp: #25D366;
+  --font-display: Marcellus, Georgia, serif; --font-sans: Jost, system-ui, sans-serif;
+}

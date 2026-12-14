@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0C1511">
+
+    <title>OASIS SPA | Conectá con tu mejor versión · San Juan, Argentina</title>
+    <meta name="description" content="Spa en Desamparados, San Juan. Aliviá el dolor y el estrés con masoterapia, hidromasaje con espuma, sauna húmedo con eucalipto, termomasaje Nuga, circuitos y tarjetas de regalo.">
+    <meta name="keywords" content="Oasis Spa, Spa San Juan, Masoterapia San Juan, Sauna húmedo eucalipto, Hidromasaje con espuma, Termomasaje Nuga, Circuitos de Spa, Tarjetas de Regalo San Juan">
+    <meta name="author" content="Oasis Spa">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <meta property="og:title" content="OASIS SPA | Conectá con tu mejor versión">
+    <meta property="og:description" content="Desconectá del afuera. Reconectá con vos. Servicios, circuitos, precios y tarjetas de regalo en San Juan.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <!-- Al publicar, descomentá y poné la URL ABSOLUTA (WhatsApp la usa para la vista previa del link):
+    <meta property="og:image" content="https://TU-DOMINIO/assets/img/og.jpg"> -->
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DaySpa",
+  "name": "Oasis Spa",
+  "description": "Spa en San Juan, Argentina: masoterapia, hidromasaje, sauna húmedo, termomasaje, ventosas, limpieza facial y circuitos de bienestar.",
+  "telephone": "+5492645701678",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Tomás Edison 2405 oeste, barrio Santa Rosa",
+    "addressLocality": "Desamparados, San Juan",
+    "addressRegion": "San Juan",
+    "addressCountry": "AR"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "10:00",
+      "closes": "19:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "12:00",
+      "closes": "19:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "15:00",
+      "closes": "19:00",
+      "description": "Solo con reserva especial"
+    }
+  ],
+  "areaServed": "San Juan, Argentina"
+}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+
+    <!-- Estilos de Tailwind ya compilados. Si agregás clases nuevas, regenerá este archivo (ver README.md). -->
+    <link rel="stylesheet" href="assets/css/oasis.css">
+
+    <style>
+        /* Idea de layout: secciones que alternan verde casi negro y marfil; el arco (puerta) enmarca lo más importante. */
+        :root {
+            --noche: #0C1511; --musgo: #15231B; --musgo-2: #1D2F25;
+            --oro: #D0A932; --oro-claro: #FAE16F; --oro-tinta: #7A5C0E;
+            --marfil: #F5F0E4; --marfil-2: #EBE4D1; --tinta: #17201A; --bruma: #B7BFB0; --brasa: #E8552B;
+        }
+        html { font-size: 17px; }
+        button, summary, label { cursor: pointer; }
+        body { background: var(--noche); color: var(--marfil); font-family: 'Jost', system-ui, sans-serif; overflow-x: hidden; line-height: 1.6; }
+        h1, h2, h3, h4, .font-display { font-family: 'Marcellus', Georgia, serif; font-weight: 400; }
+        .titulo-hero { font-size: clamp(2.6rem, 6vw, 4.7rem); line-height: 1.04; text-wrap: balance; }
+        .titulo-seccion { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.1; text-wrap: balance; }
+        .titulo-medio { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.15; text-wrap: balance; }
+        .cifra-grande { font-size: clamp(4.5rem, 11vw, 7.5rem); line-height: 1; }
+        section[id] { scroll-margin-top: 4.5rem; }
+
+        .arco { border-radius: 999px 999px 0 0; }
+        .marco-oro { padding: .5rem; border: 1px solid rgba(208,169,50,.5); }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: .55rem 1.5rem; border-radius: 999px;
+               font-weight: 500; font-size: .95rem; letter-spacing: .03em; text-align: center; border: 1px solid transparent;
+               transition: background-color .2s, color .2s, border-color .2s; }
+        .btn-oro { background: var(--oro); color: var(--noche); }
+        .btn-oro:hover { background: var(--oro-claro); }
+        .btn-linea { border-color: var(--oro); color: var(--oro); }
+        .btn-linea:hover { background: rgba(208,169,50,.14); color: var(--oro-claro); border-color: var(--oro-claro); }
+        .btn-tinta { background: var(--tinta); color: var(--marfil); }
+        .btn-tinta:hover { background: #2B3A30; }
+        .btn-linea-tinta { border-color: var(--tinta); color: var(--tinta); }
+        .btn-linea-tinta:hover { background: var(--tinta); color: var(--marfil); }
+
+        :focus-visible { outline: 2px solid var(--oro-claro); outline-offset: 3px; }
+        .sobre-marfil :focus-visible { outline-color: var(--tinta); }
+
+        .leader { flex: 1 1 1rem; min-width: 1rem; border-bottom: 2px dotted rgba(23,32,26,.38); transform: translateY(-.3em); }
+
+        .opcion-personas input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        .opcion-personas span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .4rem 1.3rem; border: 1px solid rgba(208,169,50,.6); border-radius: 999px; color: var(--oro); cursor: pointer; transition: background-color .2s, color .2s; }
+        .opcion-personas input:checked + span { background: var(--oro); color: var(--noche); border-color: var(--oro); font-weight: 500; }
+        .opcion-personas input:focus-visible + span { outline: 2px solid var(--oro-claro); outline-offset: 3px; }
+        .estacion { display: inline-flex; gap: .4rem; align-items: center; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: .3rem .95rem; font-size: .95rem; }
+        .estacion-si { background: rgba(208,169,50,.14); border-color: rgba(208,169,50,.7); color: var(--marfil); }
+        .estacion-no { color: var(--bruma); text-decoration: line-through; }
+
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        details > summary::after { content: "+"; margin-left: .5rem; font-weight: 600; display: inline-block; transition: transform .2s; }
+        details[open] > summary::after { transform: rotate(45deg); }
+
+        .brillo { background: radial-gradient(55% 45% at 50% 58%, rgba(250,225,111,.26), rgba(208,169,50,.08) 55%, transparent 75%); animation: respira 6s ease-in-out infinite; }
+        .brillo-pagina { background: radial-gradient(40% 55% at 82% 55%, rgba(208,169,50,.16), transparent 70%); }
+        @keyframes respira { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+        @keyframes onda { 0% { transform: scale(.55); opacity: 0; } 25% { opacity: .75; } 100% { transform: scale(1.2); opacity: 0; } }
+        .onda { transform-box: fill-box; transform-origin: center; animation: onda 7s ease-out infinite; }
+        .onda:nth-child(2) { animation-delay: 2.3s; }
+        .onda:nth-child(3) { animation-delay: 4.6s; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            .brillo { animation: none; }
+            .onda { animation: none; opacity: .4; transform: none; }
+            .btn { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-oro focus:text-noche focus:px-4 focus:py-2 focus:rounded-full">Saltar al contenido</a>
+
+    <!-- =====================================================================
+         CAPA ÚNICA DE DATOS: número, precios, mensajes de WhatsApp, textos y fotos.
+         ===================================================================== -->
+    <script>
+        const DATOS_OASIS_SPA = {
+            // Formato internacional sin "+" ni espacios: 54 (país) + 9 (celular) + 264 (área) + número sin el 15
+            whatsappNumero: "5492645701678",
+            telefonoVisible: "+54 9 264 570-1678",
+
+            // FOTOS: copiá las fotos reales a assets/img/ con estos nombres exactos.
+            // tipo "flyer" = pieza gráfica con texto y logo: se muestra entera, sin recortar.
+            // Si un archivo no existe, aparece un marcador con el logo y la leyenda "Foto próximamente".
+            medios: {
+                logoUrl: "assets/img/logo-emblema.webp",
+                logoCompleto: "assets/img/logo-oasis-spa.webp",
+                // Portada: video sin sonido dentro del arco. Si no carga, queda el logo.
+                // Para volver al logo, poné heroPrincipal: null. Para una foto: { archivo: "assets/img/hero.jpg", alt: "..." }.
+                heroPrincipal:        { video: "assets/video/portada.mp4", poster: "assets/img/portada-poster.jpg",
+                                        alt: "Video de Oasis Spa: termomasaje, masoterapia, hidromasaje y sauna" },
+                servicioMasoterapia:  { archivo: "assets/img/masoterapia.jpg", posicion: "85% 50%", alt: "Sala de masajes de Oasis Spa con una persona recostada y la camilla de termomasaje al fondo" },
+                servicioHidromasaje:  { archivo: "assets/img/hidromasaje.jpg", posicion: "80% 40%", alt: "Hidromasaje de Oasis Spa con una persona relajándose entre burbujas" },
+                servicioSauna:        { archivo: "assets/img/sauna.jpg", alt: "Cabina del sauna de Oasis Spa con vapor saliendo por la puerta" },
+                servicioNuga:         { archivo: "assets/img/termomasaje-nuga.jpg", posicion: "30% 50%", alt: "Camilla de termomasaje Nuga con rodillo de jade y placa de calor" },
+                servicioFacial:       { archivo: "assets/img/facial.jpg", alt: "Persona con una máscara LED de cuidado facial" },
+                servicioVentosas:     { archivo: "assets/img/ventosas.jpg", posicion: "100% 40%", alt: "Sesión de ventosas en la espalda en la sala de Oasis Spa" },
+                circuitoRenacer:      { archivo: "assets/img/circuito-renacer.jpg", alt: "Ilustración de un loto luminoso que flota en agua quieta bajo un arco, rodeado de velas y eucalipto" },
+                circuitoNuevoAmanecer:{ archivo: "assets/img/circuito-amanecer.jpg", alt: "Ilustración del amanecer visto a través de un arco, sobre agua tranquila con flores de loto" },
+                circuitoOasisUrbano:  { archivo: "assets/img/circuito-urbano.jpg", alt: "Ilustración de una ventana en arco con la ciudad de noche y un estanque con velas" },
+                circuitoNubes:        { archivo: "assets/img/circuito-nubes.jpg", alt: "Ilustración de nubes doradas y piedras de jade flotando dentro de un arco" },
+                packFenix:           { archivo: "assets/img/pack-fenix.jpg", alt: "Imagen ilustrativa de llamas y plumas de luz dentro de un arco dorado, con velas y un cuenco de eucalipto sobre mármol verde" },
+                ritualEclipse:        { archivo: "assets/img/ritual-eclipse.jpg", alt: "Imagen ilustrativa de un eclipse dorado dentro de un arco, con piedras de jade y velas sobre escalones de mármol" }
+            },
+
+            // Las listas de contraindicaciones de cada servicio son BORRADORES (la del sauna es de la dueña, el resto es lo habitual del rubro).
+            // Las valida un profesional antes de publicar. Nuga: confirmar con el manual del fabricante.
+            textoPrecauciones: "Si alguna te aplica, si tomás medicación para la presión o el corazón, o si el dolor es fuerte, persistente o viene de una lesión, consultá a tu médico y escribinos antes de reservar.",
+            textoPrecaucionesGeneral: "Si estás embarazada, tomás medicación, tenés una lesión reciente o alguna condición de salud, consultá a tu médico y escribinos antes de reservar.",
+
+            mensajes: {
+                general: "Hola Oasis Spa, quisiera hacer una consulta.",
+                regalo: "Hola, quisiera consultar por una tarjeta de regalo.",
+                ubicacion: "Hola Oasis Spa, quisiera consultar la dirección exacta y los horarios disponibles.",
+                coaching: "Hola, quisiera recibir información sobre las propuestas de coaching holístico y desarrollo personal.",
+                ayudaCircuito: "Hola, quisiera que me ayuden a elegir un circuito."
+            },
+
+            servicios: [
+                { id: "masoterapia", nombre: "Masoterapia relajante descontracturante con técnicas de digitopuntura", precio: "$35.000", duracion: "", imagenKey: "servicioMasoterapia",
+                  descripcion: "Para el dolor de espalda, cuello y hombros que se juntó de tanto estrés. Las manos deshacen las contracturas y, mientras tanto, la cabeza se va apagando. Salís aliviada, liviana y lista para seguir con tu día.",
+                  contraindicaciones: ["Fiebre o enfermedad infecciosa", "Heridas, quemaduras o infecciones en la piel de la zona", "Trombosis o várices agudas", "Embarazo", "Tumores", "Lesión o fractura reciente"],
+                  whatsappMensaje: "Hola, quisiera consultar por una sesión de masoterapia." },
+                { id: "hidromasaje", nombre: "Hidromasaje con espuma", precio: "$40.000", duracion: "", imagenKey: "servicioHidromasaje",
+                  descripcion: "Te metés en el agua caliente y el cuerpo entiende solo. Los chorros trabajan la tensión y el estrés se va yendo, de a poco. Es puro placer, y salís relajada de verdad.",
+                  contraindicaciones: ["Enfermedades cardiovasculares descompensadas.", "Hipertensión o hipotensión no controladas.", "Embarazo.", "Fiebre o infecciones activas.", "Heridas abiertas o lesiones cutáneas sin cicatrizar.", "Infecciones contagiosas de la piel.", "Trombosis o sospecha de trombosis."], // DEFINITIVA
+                  whatsappMensaje: "Hola, quisiera consultar por una sesión de hidromasaje con espuma." },
+                { id: "sauna", nombre: "Sauna húmedo con esencia de eucalipto", precio: "$40.000", duracion: "1 hora", imagenKey: "servicioSauna",
+                  descripcion: "Una hora de calor húmedo y aroma a eucalipto para soltar la tensión y respirar hondo. Salís con el cuerpo tibio y la cabeza despejada.",
+                  contraindicaciones: ["Enfermedades cardiovasculares no controladas.", "Hipertensión arterial no controlada.", "Hipotensión arterial frecuente o severa.", "Embarazo.", "Fiebre, infecciones o estados gripales.", "Deshidratación.", "Consumo reciente de alcohol.", "Alteraciones de la regulación de la temperatura corporal.", "Antecedentes de desmayos o intolerancia al calor."], // DEFINITIVA
+                  whatsappMensaje: "Hola, quisiera consultar por el sauna húmedo con esencia de eucalipto." },
+                { id: "termomasaje-nuga", nombre: "Termomasaje Nuga", precio: "$30.000", precioSecundario: "Sesión doble: $50.000", duracion: "", imagenKey: "servicioNuga",
+                  descripcion: "Te acostás y el rodillo de jade recorre tu columna con calor infrarrojo. Alivia la espalda cargada y te deja el cuerpo blando.",
+                  contraindicaciones: ["Problemas cardiovasculares", "Presión alta o baja sin controlar", "Fiebre", "Embarazo", "Tumores", "Inflamaciones agudas", "Marcapasos o implantes electrónicos", "Cirugía o fractura de columna reciente"],
+                  whatsappMensaje: "Hola, quisiera consultar por una sesión de termomasaje Nuga." },
+                { id: "limpieza-facial", nombre: "Limpieza facial y máscara LED", precio: "$30.000", duracion: "", imagenKey: "servicioFacial",
+                  descripcion: "Un momento dedicado al cuidado del rostro. Una limpieza facial acompañada de máscara LED, pensada para complementar tu rutina de cuidado de la piel.",
+                  whatsappMensaje: "Hola, quisiera consultar por limpieza facial + máscara LED." },
+                { id: "ventosas", nombre: "Ventosas", precio: "$20.000", duracion: "", imagenKey: "servicioVentosas",
+                  descripcion: "Para esos nudos de cuello y espalda que no se van con nada. Alivio puntual, con marcas circulares que desaparecen en unos días.",
+                  contraindicaciones: ["Anticoagulantes o problemas de coagulación", "Heridas, quemaduras o infecciones en la zona", "Trombosis o várices en la zona", "Piel muy fina o sensible", "Fiebre", "Embarazo", "Tumores"],
+                  whatsappMensaje: "Hola, quisiera consultar por una sesión con ventosas." }
+            ],
+
+            // descripcion e idealPara son borradores para revisar.
+            circuitos: [
+                { id: "renacer-real", nombre: "RENACER REAL", subtitulo: "Experiencia premium", duracion: "3 horas", imagenKey: "circuitoRenacer",
+                  descripcion: "Tres horas para soltar el dolor y el estrés que traés encima. Agua, calor, camilla y masaje: te relajás de a poco y recargás las baterías. Salís con el cuerpo liviano y la cabeza clara.",
+                  idealPara: "el día en que querés dedicarte entero a vos. Es el regalo para alguien que lo necesita de verdad.",
+                  incluye: ["Hidromasaje", "Sauna", "Termomasaje", "Masoterapia"],
+                  precioIndividual: "$115.000", precioParejas: "", // vacío = se muestra "A consultar"
+                  whatsappIndividual: "Hola, quisiera información sobre el circuito Renacer Real individual.",
+                  whatsappParejas: "Hola, quisiera información y tarifa del circuito Renacer Real para dos personas.",
+                  whatsappGrupo: "Hola, quisiera información y tarifa del circuito Renacer Real para un grupo de 3 o 4 personas." },
+                { id: "nuevo-amanecer", nombre: "NUEVO AMANECER", subtitulo: "Descanso completo", duracion: "2 horas", imagenKey: "circuitoNuevoAmanecer",
+                  descripcion: "Dos horas para cortar con el cansancio acumulado. El agua afloja, la camilla calienta la espalda y el masaje termina de deshacer la tensión.",
+                  idealPara: "quien viene arrastrando cansancio y dolor de espalda, y quiere un descanso completo sin llegar al día entero.",
+                  incluye: ["Hidromasaje", "Masoterapia", "Termomasaje"],
+                  precioIndividual: "$80.000", precioParejas: "$150.000",
+                  whatsappIndividual: "Hola, quisiera información sobre el circuito Nuevo Amanecer individual.",
+                  whatsappParejas: "Hola, quisiera información sobre el circuito Nuevo Amanecer para dos personas.",
+                  whatsappGrupo: "Hola, quisiera información y tarifa del circuito Nuevo Amanecer para un grupo de 3 o 4 personas." },
+                { id: "oasis-urbano", nombre: "OASIS URBANO", subtitulo: "Pausa esencial", duracion: "1 hora y 20 minutos", imagenKey: "circuitoOasisUrbano",
+                  descripcion: "Desconectá una hora y veinte y seguí con tu día. El agua afloja el cuerpo y el masaje te saca el dolor y el estrés.",
+                  idealPara: "la salida del trabajo, o un regalo seguro cuando no sabés qué le gusta a la otra persona.",
+                  incluye: ["Hidromasaje", "Masoterapia"],
+                  precioIndividual: "$60.000", precioParejas: "$105.000",
+                  whatsappIndividual: "Hola, quisiera información sobre el circuito Oasis Urbano individual.",
+                  whatsappParejas: "Hola, quisiera información sobre el circuito Oasis Urbano para dos personas.",
+                  whatsappGrupo: "Hola, quisiera información y tarifa del circuito Oasis Urbano para un grupo de 3 o 4 personas." },
+                { id: "nubes-relajacion", nombre: "NUBES DE RELAJACIÓN", subtitulo: "Alivio corporal", duracion: "1 hora y 20 minutos", imagenKey: "circuitoNubes",
+                  descripcion: "Para la espalda que duele y la cabeza que no para. Calor infrarrojo y masaje, sin agua: aliviás la tensión y seguís con tu día.",
+                  idealPara: "quien llega con el cuerpo cargado y prefiere una sesión sin agua.",
+                  incluye: ["Termomasaje", "Masoterapia"],
+                  precioIndividual: "$50.000", precioParejas: "$85.000",
+                  whatsappIndividual: "Hola, quisiera información sobre el circuito Nubes de Relajación individual.",
+                  whatsappParejas: "Hola, quisiera información sobre el circuito Nubes de Relajación para dos personas.",
+                  whatsappGrupo: "Hola, quisiera información y tarifa del circuito Nubes de Relajación para un grupo de 3 o 4 personas." }
+            ],
+
+            ritualesEspeciales: {
+                packFenix: {
+                    nombre: "PACK FÉNIX",
+                    opciones: [
+                        { precio: "$60.000", whatsappMensaje: "Hola, quisiera consultar por el Pack Fénix Opción 1 (Sauna + Masoterapia)." },
+                        { precio: "$80.000", whatsappMensaje: "Hola, quisiera consultar por el Pack Fénix Opción 2 (Sauna + Masoterapia + Termomasaje)." }
+                    ]
+                },
+                ritualEclipse: {
+                    nombre: "RITUAL ECLIPSE", precio: "$65.000",
+                    whatsappMensaje: "Hola, quisiera consultar por el Ritual Eclipse (Masoterapia + Termomasaje + Ventosas)."
+                }
+            },
+
+            promocionVigente: {
+                whatsappMensaje: "Hola, quisiera consultar disponibilidad para aprovechar el 10% de descuento en circuitos de spa (lunes a viernes de 10:00 a 12:00)."
+            },
+            domingosEspeciales: {
+                whatsappMensaje: "Hola, quisiera consultar disponibilidad y tarifa especial para reservar un domingo entre las 15:00 y las 19:00 hs."
+            },
+
+            contacto: {
+                direccion: "Tomás Edison 2405 oeste, barrio Santa Rosa, Desamparados, San Juan. Cerca de la plaza de Desamparados.",
+                horarios: "Lunes a viernes de 10:00 a 19:00 hs. Sábados de 12:00 a 19:00 hs. Domingos con reserva especial de 15:00 a 19:00 hs.",
+                // Búsqueda por dirección. Reemplazar por el enlace de la ficha de Google Maps del spa cuando esté disponible.
+                googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Tom%C3%A1s%20Edison%202405%20Oeste%2C%20Desamparados%2C%20San%20Juan%2C%20Argentina"
+            }
+        };
+    </script>
+
+    <!-- ENCABEZADO -->
+    <header class="sticky top-0 z-40 bg-noche/95 backdrop-blur-md border-b border-oro/20">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between h-[4.25rem]">
+            <a href="#inicio" class="flex items-center gap-3" aria-label="OASIS SPA, inicio">
+                <img id="logo-header" src="assets/img/logo-emblema.webp" alt="" width="500" height="459" class="h-11 w-auto" aria-hidden="true">
+                <span>
+                    <span class="font-display text-[1.45rem] tracking-[0.22em] text-oro block leading-none">OASIS</span>
+                    <span class="text-[0.8rem] tracking-[0.12em] text-bruma block mt-1 leading-none">Spa en San Juan</span>
+                </span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-7 text-[0.95rem]" aria-label="Principal">
+                <a href="#servicios" class="py-2 text-marfil hover:text-oro-claro transition-colors">Servicios</a>
+                <a href="#circuitos" class="py-2 text-marfil hover:text-oro-claro transition-colors">Circuitos</a>
+                <a href="#promociones" class="py-2 text-marfil hover:text-oro-claro transition-colors">Promociones</a>
+                <a href="#regalos" class="py-2 text-marfil hover:text-oro-claro transition-colors">Regalos</a>
+                <a href="#ubicacion" class="py-2 text-marfil hover:text-oro-claro transition-colors">Ubicación</a>
+                <a data-wa="mensajes.general" class="btn btn-oro !min-h-[2.5rem] !py-1.5">Reservar</a>
+            </nav>
+
+            <button id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"
+                    class="lg:hidden w-11 h-11 flex items-center justify-center rounded-full border border-oro/40 text-oro">
+                <svg id="ico-abrir" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <svg id="ico-cerrar" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <div id="menu-movil" class="hidden lg:hidden border-t border-oro/20 bg-noche px-5 pb-6 pt-3">
+            <a href="#servicios" class="enlace-movil block py-3 text-lg border-b border-white/10">Servicios</a>
+            <a href="#circuitos" class="enlace-movil block py-3 text-lg border-b border-white/10">Circuitos</a>
+            <a href="#promociones" class="enlace-movil block py-3 text-lg border-b border-white/10">Promociones</a>
+            <a href="#regalos" class="enlace-movil block py-3 text-lg border-b border-white/10">Regalos</a>
+            <a href="#ubicacion" class="enlace-movil block py-3 text-lg">Ubicación</a>
+            <a data-wa="mensajes.general" class="btn btn-oro w-full mt-4">Reservar por WhatsApp</a>
+        </div>
+    </header>
+
+    <main id="contenido">
+
+    <!-- INICIO -->
+    <section id="inicio" class="relative isolate overflow-hidden bg-noche" aria-labelledby="t-inicio">
+        <div class="brillo-pagina absolute inset-0 -z-10" aria-hidden="true"></div>
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 lg:py-24 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <div class="lg:col-span-7">
+                <h1 id="t-inicio" class="titulo-hero text-marfil">Conectá con tu mejor versión.</h1>
+                <p class="mt-6 text-[1.35rem] leading-snug text-oro-claro font-display max-w-xl">Desconectá del afuera. Reconectá con vos.</p>
+                <p class="mt-5 text-bruma text-[1.075rem] max-w-xl">Aliviá el dolor, soltá el estrés y recargá energía. Cuando el cuerpo descansa, se nota. Con turno previo y atención personalizada, para una, dos o hasta 4 personas.</p>
+                <div class="mt-9 flex flex-col sm:flex-row gap-3 sm:items-center">
+                    <a data-wa="mensajes.general" class="btn btn-oro">Reservá tu experiencia</a>
+                    <a href="#circuitos" class="btn btn-linea">Ver circuitos</a>
+                </div>
+                <p id="linea-desde" class="mt-6 text-bruma text-[0.95rem]"></p>
+            </div>
+
+            <!-- Portal en arco: acá va la foto de portada. Mientras no exista, queda el logo sobre el agua. -->
+            <div class="lg:col-span-5 justify-self-center w-full max-w-[22rem] lg:max-w-[26rem]">
+                <div class="arco marco-oro">
+                    <div id="portal" class="arco relative overflow-hidden aspect-[3/4] bg-gradient-to-b from-musgo-2 to-noche">
+                        <div class="brillo absolute inset-0" aria-hidden="true"></div>
+                        <img src="assets/img/logo-emblema.webp" alt="" aria-hidden="true" width="500" height="459" class="absolute left-1/2 top-[40%] -translate-x-1/2 -translate-y-1/2 w-[74%] h-auto">
+                        <svg viewBox="0 0 400 110" class="absolute bottom-0 inset-x-0 w-full text-oro" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+                            <g fill="none" stroke="currentColor" stroke-width="1.2">
+                                <ellipse class="onda" cx="200" cy="64" rx="70" ry="13"/>
+                                <ellipse class="onda" cx="200" cy="64" rx="130" ry="24"/>
+                                <ellipse class="onda" cx="200" cy="64" rx="190" ry="34"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS (carta) -->
+    <section id="servicios" class="sobre-marfil bg-marfil text-tinta py-20 lg:py-28" aria-labelledby="t-servicios">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8">
+            <h2 id="t-servicios" class="titulo-seccion text-tinta">Carta de servicios</h2>
+            <p class="mt-4 text-tinta-suave text-[1.075rem] max-w-xl">Sesiones individuales con el precio a la vista. Cada botón abre WhatsApp con el mensaje del servicio ya escrito.</p>
+            <ul id="lista-servicios" class="mt-14 divide-y divide-tinta/15">
+                <li><noscript>Activá JavaScript para ver la carta, o escribinos por WhatsApp al +54 9 264 570-1678.</noscript></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CIRCUITOS -->
+    <section id="circuitos" class="bg-noche py-20 lg:py-28" aria-labelledby="t-circuitos">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid lg:grid-cols-12 gap-8 items-end">
+                <div class="lg:col-span-7">
+                    <h2 id="t-circuitos" class="titulo-seccion text-marfil">Circuitos de spa</h2>
+                    <p class="mt-4 text-bruma text-[1.075rem] max-w-xl">Varias estaciones en un solo turno, para una persona, en pareja o en grupo de hasta 4 personas. Elegí según el tiempo que tenés y lo que necesita tu cuerpo hoy.</p>
+                </div>
+                <div class="lg:col-span-5 lg:justify-self-end">
+                    <p class="text-bruma text-[0.975rem]">¿No sabés cuál elegir?</p>
+                    <a data-wa="mensajes.ayudaCircuito" class="btn btn-linea mt-2">Pedí una recomendación</a>
+                </div>
+            </div>
+            <fieldset class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <legend class="sr-only">Cantidad de personas</legend>
+                <p class="text-bruma text-[1.05rem]" aria-hidden="true">¿Para cuántas personas?</p>
+                <div class="flex flex-wrap gap-2">
+                    <label class="opcion-personas"><input type="radio" name="personas" value="1" checked><span>1 persona</span></label>
+                    <label class="opcion-personas"><input type="radio" name="personas" value="2"><span>2 personas</span></label>
+                    <label class="opcion-personas"><input type="radio" name="personas" value="3"><span>3 o 4</span></label>
+                </div>
+            </fieldset>
+            <p id="aviso-personas" class="sr-only" aria-live="polite"></p>
+            <div id="lista-circuitos" class="mt-12">
+                <noscript>Activá JavaScript para ver los circuitos, o escribinos por WhatsApp al +54 9 264 570-1678.</noscript>
+            </div>
+
+            <!-- Rituales -->
+            <div class="mt-20 pt-16 border-t border-oro/30">
+                <h3 class="titulo-medio text-marfil">Rituales especiales</h3>
+                <p class="mt-3 text-bruma text-[1.075rem] max-w-xl">Combinaciones puntuales de sauna, masoterapia, termomasaje y ventosas.</p>
+
+                <div class="mt-10 border border-oro/30 p-6 sm:p-9 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5"><div id="img-pack-fenix" class="marco-oro max-w-[20rem] mx-auto lg:mx-0"></div></div>
+                    <div class="lg:col-span-7">
+                    <h4 class="font-display text-3xl text-marfil tracking-wide">PACK FÉNIX</h4>
+                    <p class="mt-3 text-bruma text-lg max-w-prose">Calor húmedo y manos que trabajan el cuerpo. El sauna afloja la tensión y la masoterapia termina de deshacer el dolor. Salís con la cabeza despejada y las baterías recargadas.</p>
+                    <p class="mt-2 text-bruma">Dos duraciones a elección.</p>
+                    <div class="mt-7 grid md:grid-cols-2 gap-5">
+                        <div class="border border-white/15 p-5 flex flex-col gap-4">
+                            <div>
+                                <p class="text-bruma text-[0.95rem]">Opción 1, 1 hora 30 minutos</p>
+                                <p class="mt-2 text-marfil">Sauna y masoterapia</p>
+                            </div>
+                            <p data-bind="ritualesEspeciales.packFenix.opciones.0.precio" class="font-display text-[2rem] leading-none text-oro-claro"></p>
+                            <a data-wa="ritualesEspeciales.packFenix.opciones.0.whatsappMensaje" class="btn btn-oro mt-auto">Consultar opción 1</a>
+                        </div>
+                        <div class="border border-oro/60 p-5 flex flex-col gap-4">
+                            <div>
+                                <p class="text-bruma text-[0.95rem]">Opción 2, 2 horas</p>
+                                <p class="mt-2 text-marfil">Sauna, masoterapia y termomasaje</p>
+                            </div>
+                            <p data-bind="ritualesEspeciales.packFenix.opciones.1.precio" class="font-display text-[2rem] leading-none text-oro-claro"></p>
+                            <a data-wa="ritualesEspeciales.packFenix.opciones.1.whatsappMensaje" class="btn btn-oro mt-auto">Consultar opción 2</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <article class="mt-14 grid lg:grid-cols-12 gap-8 lg:gap-14 items-center" aria-labelledby="t-eclipse">
+                    <div class="lg:col-span-5"><div id="img-ritual-eclipse" class="marco-oro max-w-[20rem] mx-auto lg:mx-0"></div></div>
+                    <div class="lg:col-span-7">
+                        <p class="text-oro text-[0.95rem]">Trabajo corporal integral, 1 hora 40 minutos</p>
+                        <h4 id="t-eclipse" class="font-display text-3xl sm:text-4xl text-marfil mt-2 tracking-wide">RITUAL ECLIPSE</h4>
+                        <p class="mt-4 text-bruma text-lg max-w-prose">Distensión profunda para la espalda cargada. Masaje, calor infrarrojo y ventosas trabajan juntos para aliviar el dolor y el estrés. Salís liviana y lista para seguir.</p>
+                        <ul class="flex flex-wrap gap-2 mt-6" aria-label="Incluye">
+                            <li class="estacion estacion-si"><span aria-hidden="true">✓</span>Masoterapia</li>
+                            <li class="estacion estacion-si"><span aria-hidden="true">✓</span>Termomasaje</li>
+                            <li class="estacion estacion-si"><span aria-hidden="true">✓</span>Ventosas</li>
+                        </ul>
+                        <div class="mt-8 border border-oro/30 p-5 flex items-center justify-between gap-4 max-w-md">
+                            <div>
+                                <p class="text-bruma text-[0.95rem]">Valor del ritual</p>
+                                <p data-bind="ritualesEspeciales.ritualEclipse.precio" class="font-display text-[2rem] leading-none text-oro-claro mt-1"></p>
+                            </div>
+                            <a data-wa="ritualesEspeciales.ritualEclipse.whatsappMensaje" class="btn btn-oro">Consultar</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOCIONES -->
+    <section id="promociones" class="sobre-marfil bg-marfil text-tinta py-20 lg:py-28" aria-labelledby="t-promos">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <h2 id="t-promos" class="titulo-seccion text-tinta">Promociones vigentes</h2>
+            <div class="mt-12 grid lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bg-noche text-marfil p-7 sm:p-10 flex flex-col justify-between gap-8">
+                    <div>
+                        <p class="font-display text-oro cifra-grande">10%</p>
+                        <h3 class="font-display text-[1.7rem] sm:text-[2rem] leading-tight mt-3 text-marfil">de descuento en circuitos de spa</h3>
+                        <p class="mt-4 text-bruma text-[1.075rem] max-w-md">Disfrutá un 10% de descuento en circuitos de spa en turnos de lunes a viernes, de 10:00 a 12:00 hs.</p>
+                        <p class="mt-5 text-bruma text-[0.95rem] border-t border-white/15 pt-4 max-w-md">Rige para Renacer Real, Nuevo Amanecer, Oasis Urbano y Nubes de Relajación. No aplica a servicios individuales ni a rituales especiales, y no se acumula con otras promociones.</p>
+                    </div>
+                    <a data-wa="promocionVigente.whatsappMensaje" class="btn btn-oro self-start">Consultar turno con descuento</a>
+                </div>
+                <div class="lg:col-span-5 bg-marfil-2 border border-tinta/15 p-7 sm:p-10 flex flex-col justify-between gap-8">
+                    <div>
+                        <h3 class="font-display text-[1.7rem] sm:text-[2rem] leading-tight text-tinta">Domingos con reserva especial</h3>
+                        <p class="font-display text-oro-tinta text-[1.5rem] mt-3">Domingos de 15:00 a 19:00 hs</p>
+                        <p class="mt-4 text-tinta-suave text-[1.075rem]">Los domingos trabajamos solo con reserva previa. La tarifa especial corresponde a los circuitos de spa, no a los servicios individuales. Consultanos disponibilidad y valores vigentes.</p>
+                    </div>
+                    <a data-wa="domingosEspeciales.whatsappMensaje" class="btn btn-tinta self-start">Consultar valores de domingo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REGALOS -->
+    <section id="regalos" class="bg-musgo py-20 lg:py-28" aria-labelledby="t-regalos">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-5">
+                <div class="relative aspect-[16/10] p-6 sm:p-8 flex flex-col justify-between overflow-hidden border border-oro/60 bg-gradient-to-br from-noche via-noche to-musgo-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,.7)]">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-oro text-[0.85rem] tracking-[0.18em] uppercase">Tarjeta de regalo</p>
+                            <p class="font-display text-[1.9rem] tracking-[0.16em] text-marfil leading-tight mt-1">OASIS SPA</p>
+                        </div>
+                        <img src="assets/img/logo-emblema.webp" alt="" aria-hidden="true" width="500" height="459" class="h-16 w-auto -mt-1" loading="lazy">
+                    </div>
+                    <p class="font-display text-[1.25rem] leading-snug text-oro-claro max-w-[16rem]">Un regalo especial merece una experiencia especial</p>
+                    <div class="flex justify-between items-end text-[0.9rem] text-bruma border-t border-oro/30 pt-3">
+                        <span>Servicio o circuito a elección</span>
+                        <span class="text-oro">Digital o impresa</span>
+                    </div>
+                </div>
+                <p class="text-[0.9rem] text-bruma mt-3 text-center">Ejemplo ilustrativo de la tarjeta.</p>
+            </div>
+            <div class="lg:col-span-7">
+                <h2 id="t-regalos" class="titulo-seccion text-marfil">Un regalo especial merece una experiencia especial.</h2>
+                <p class="mt-4 text-bruma text-[1.075rem] max-w-xl">Sorprendé a alguien especial con un momento para relajarse, disfrutar y dedicarse tiempo.</p>
+                <p class="mt-3 text-bruma text-[1.075rem] max-w-xl">Elegí cualquiera de nuestros servicios o circuitos y convertí un regalo en una experiencia para recordar.</p>
+                <dl class="mt-8 grid sm:grid-cols-2 gap-x-10 border-t border-oro/30">
+                    <div class="py-4 border-b border-oro/30"><dt class="font-display text-xl text-marfil">Digitales o impresas</dt><dd class="text-bruma text-[0.975rem] mt-1">Para enviar por WhatsApp o para entregar en mano.</dd></div>
+                    <div class="py-4 border-b border-oro/30"><dt class="font-display text-xl text-marfil">A elección</dt><dd class="text-bruma text-[0.975rem] mt-1">El servicio o circuito que quieras regalar.</dd></div>
+                    <div class="py-4 border-b border-oro/30"><dt class="font-display text-xl text-marfil">Con nombre</dt><dd class="text-bruma text-[0.975rem] mt-1">Personalizada con el nombre de quien recibe el regalo.</dd></div>
+                    <div class="py-4 border-b border-oro/30"><dt class="font-display text-xl text-marfil">Turnos por WhatsApp</dt><dd class="text-bruma text-[0.975rem] mt-1">Coordinamos el turno con quien recibe la tarjeta.</dd></div>
+                </dl>
+                <p class="mt-5 text-bruma text-[0.975rem] max-w-xl"><span class="text-oro">Vigencia:</span> 15 días desde el día en que se entrega la tarjeta a quien la recibe. El último día de ese plazo es el límite para solicitar o reservar el turno, que puede ser para otro día u otra semana.</p>
+                <a data-wa="mensajes.regalo" class="btn btn-oro mt-9">Pedir tarjeta de regalo por WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section id="ubicacion" class="sobre-marfil bg-marfil text-tinta py-20 lg:py-28" aria-labelledby="t-ubicacion">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6">
+                <h2 id="t-ubicacion" class="titulo-seccion text-tinta">Tu momento de bienestar empieza acá.</h2>
+                <p class="mt-4 text-tinta-suave text-[1.075rem]">Encontranos en San Juan y coordiná tu visita con anticipación.</p>
+                <p class="mt-3 text-tinta-suave text-[1.075rem]">Atendemos con reserva previa para preparar cada experiencia y brindarte una atención personalizada.</p>
+                <dl class="mt-8 space-y-6">
+                    <div><dt class="font-display text-xl text-tinta">Dirección</dt><dd id="dato-direccion" class="text-tinta-suave mt-1"></dd></div>
+                    <div><dt class="font-display text-xl text-tinta">Horarios</dt><dd id="dato-horarios" class="text-tinta-suave mt-1"></dd></div>
+                    <div><dt class="font-display text-xl text-tinta">WhatsApp</dt><dd class="mt-1"><a id="dato-telefono" data-wa="mensajes.general" class="text-tinta underline underline-offset-4 decoration-oro-tinta"></a></dd></div>
+                </dl>
+                <div class="mt-9 flex flex-col sm:flex-row gap-3">
+                    <a id="link-maps" target="_blank" rel="noopener noreferrer" class="hidden btn btn-linea-tinta">Cómo llegar</a>
+                    <a data-wa="mensajes.ubicacion" class="btn btn-tinta">Consultar disponibilidad por WhatsApp</a>
+                </div>
+            </div>
+            <div class="lg:col-span-6">
+                <div class="relative aspect-[16/10] bg-noche overflow-hidden flex items-center justify-center" aria-hidden="true">
+                    <div class="brillo absolute inset-0"></div>
+                    <img src="assets/img/logo-oasis-spa.webp" alt="" width="584" height="700" class="relative h-[70%] w-auto" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COACHING (propuesta aparte) -->
+    <section id="desarrollo-personal" class="bg-noche border-t border-oro/20 py-14" aria-labelledby="t-coaching">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+                <p class="text-bruma text-[0.95rem]">Propuesta aparte del spa</p>
+                <h2 id="t-coaching" class="font-display text-[1.8rem] sm:text-[2.1rem] text-marfil mt-1">También podés trabajar tu bienestar desde adentro.</h2>
+                <p class="mt-3 text-bruma">El bienestar no se limita al cuerpo. A través de espacios de reflexión, autoconocimiento y desarrollo personal, podés explorar nuevas formas de comprenderte y relacionarte con vos mismo.</p>
+            </div>
+            <a data-wa="mensajes.coaching" class="btn btn-linea self-start md:self-center shrink-0">Conocer las propuestas</a>
+        </div>
+    </section>
+    </main>
+
+    <footer class="bg-noche-hondo border-t border-oro/20 pt-12 pb-28 sm:pb-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 pb-8 border-b border-white/10">
+                <div class="flex flex-col md:flex-row items-center gap-5 text-center md:text-left">
+                    <img src="assets/img/logo-oasis-spa.webp" alt="OASIS SPA" width="584" height="700" class="h-28 w-auto" loading="lazy">
+                    <p class="text-bruma">Conectá con tu mejor versión.<br>San Juan, Argentina.</p>
+                </div>
+                <nav aria-label="Pie de página" class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.95rem]">
+                    <a href="#servicios" class="py-2 text-marfil hover:text-oro-claro">Servicios</a>
+                    <a href="#circuitos" class="py-2 text-marfil hover:text-oro-claro">Circuitos</a>
+                    <a href="#promociones" class="py-2 text-marfil hover:text-oro-claro">Promociones</a>
+                    <a href="#regalos" class="py-2 text-marfil hover:text-oro-claro">Regalos</a>
+                    <a href="#ubicacion" class="py-2 text-marfil hover:text-oro-claro">Ubicación</a>
+                </nav>
+            </div>
+            <p class="pt-6 text-[0.9rem] text-bruma">© <span id="anio-actual"></span> OASIS SPA, San Juan.</p>
+        </div>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp (texto oscuro sobre verde: contraste 9:1) -->
+    <a data-wa="mensajes.general" aria-label="Escribir a Oasis Spa por WhatsApp"
+       class="fixed bottom-4 right-4 z-50 bg-whatsapp hover:brightness-110 text-noche min-h-[3rem] px-5 rounded-full shadow-lg flex items-center gap-2 font-medium transition">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span class="text-[0.95rem]">WhatsApp</span>
+    </a>
+
+    <script>
+        const D = DATOS_OASIS_SPA;
+
+        /** Link de WhatsApp al número configurado, con el mensaje ya codificado. */
+        function waUrl(mensaje) {
+            return `https://wa.me/${D.whatsappNumero.replace(/\D/g, '')}?text=${encodeURIComponent(mensaje)}`;
+        }
+        /** Lee un valor de DATOS_OASIS_SPA a partir de una ruta como "mensajes.regalo". */
+        function resolver(ruta) {
+            return ruta.split('.').reduce((obj, k) => (obj == null ? undefined : obj[k]), D);
+        }
+        function numero(texto) { return parseInt(String(texto).replace(/\D/g, ''), 10) || 0; }
+
+        /** Si la foto no existe o no carga, queda un marcador con el logo en vez de una imagen rota. */
+        function marcador(img) {
+            const cont = img.parentElement;
+            if (!cont || cont.dataset.vacio) return;
+            cont.dataset.vacio = '1';
+            cont.classList.add('flex', 'items-center', 'justify-center', 'bg-noche');
+            cont.innerHTML = `<img src="${D.medios.logoUrl}" alt="" aria-hidden="true" class="w-3/5 max-w-[9rem] h-auto opacity-90">
+                <span class="absolute bottom-3 inset-x-0 text-center text-[0.8rem] text-bruma hidden sm:block">Foto próximamente</span>`;
+        }
+
+        /** Foto o flyer dentro de un contenedor. Los flyers se ven enteros sobre un fondo difuminado de la misma imagen. */
+        function crearBloqueImagen(media, clases, prioritaria = false) {
+            if (!media) return '';
+            const carga = prioritaria ? 'fetchpriority="high"' : 'loading="lazy"';
+            if (media.tipo === 'flyer') {
+                return `<div class="relative ${clases} bg-noche overflow-hidden">
+                    <img src="${media.archivo}" alt="" aria-hidden="true" ${carga} decoding="async" onerror="marcador(this)" class="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-60">
+                    <img src="${media.archivo}" alt="${media.alt}" ${carga} decoding="async" onerror="marcador(this)" class="relative w-full h-full object-contain">
+                </div>`;
+            }
+            return `<div class="relative ${clases} bg-noche overflow-hidden">
+                <img src="${media.archivo}" alt="${media.alt}" ${carga} decoding="async" onerror="marcador(this)" class="w-full h-full object-cover" style="object-position:${media.posicion || 'center'}">
+            </div>`;
+        }
+
+        function renderizarServicios() {
+            document.getElementById('lista-servicios').innerHTML = D.servicios.map((s, i) => {
+                const meta = [s.duracion ? `Duración: ${s.duracion}` : '', s.precioSecundario || ''].filter(Boolean)
+                    .map(t => `<span>${t}</span>`).join('');
+                return `
+                <li class="grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-5 sm:gap-9 py-10 ${i === 0 ? 'pt-0' : ''}">
+                    <div class="self-start w-40 sm:w-auto">${crearBloqueImagen(D.medios[s.imagenKey], 'aspect-[4/5] arco border border-oro-tinta/40')}</div>
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                            <h3 class="font-display text-[1.45rem] sm:text-[1.85rem] leading-tight text-tinta basis-full sm:basis-auto">${s.nombre}</h3>
+                            <span class="leader hidden sm:block" aria-hidden="true"></span>
+                            <span class="font-display text-[1.45rem] sm:text-[1.85rem] leading-tight text-oro-tinta sm:text-tinta whitespace-nowrap">${s.precio}</span>
+                        </div>
+                        ${meta ? `<p class="mt-1 flex flex-wrap gap-x-4 text-oro-tinta text-[0.95rem] font-medium">${meta}</p>` : ''}
+                        <p class="mt-3 text-tinta-suave text-[1.05rem] max-w-prose">${s.descripcion}</p>
+                        <details class="mt-4 max-w-prose">
+                            <summary class="inline-block text-oro-tinta text-[0.95rem] font-medium py-1">Contraindicaciones y recomendaciones</summary>
+                            <div class="mt-2 text-tinta-suave text-[0.975rem] border-l-2 border-oro-tinta/50 pl-4">
+                                ${s.contraindicaciones ? `<p class="font-medium text-tinta">No recomendado con:</p><ul class="mt-1 list-disc pl-5 space-y-0.5">${s.contraindicaciones.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+                                <p class="${s.contraindicaciones ? 'mt-3' : ''}">${s.contraindicaciones ? D.textoPrecauciones : D.textoPrecaucionesGeneral}</p>
+                            </div>
+                        </details>
+                        <a href="${waUrl(s.whatsappMensaje)}" target="_blank" rel="noopener noreferrer" class="btn btn-linea-tinta mt-5">Consultar por WhatsApp</a>
+                    </div>
+                </li>`;
+            }).join('');
+        }
+
+        const ESTACIONES = ["Hidromasaje", "Sauna", "Termomasaje", "Masoterapia"];
+        let personas = 1; // 1, 2 o 3 (3 = tres o más)
+
+        /** Precio, texto y mensaje de WhatsApp de un circuito según la cantidad de personas elegida. */
+        const ID_ESTACION = { Hidromasaje: 'hidromasaje', Sauna: 'sauna', Termomasaje: 'termomasaje-nuga', Masoterapia: 'masoterapia' };
+        const fmtPesos = n => '$' + n.toLocaleString('es-AR');
+        /** Suma de las estaciones del circuito si se reservaran por separado (precios de la carta). */
+        function valorPorSeparado(c) {
+            return c.incluye.reduce((t, e) => t + numero((D.servicios.find(s => s.id === ID_ESTACION[e]) || {}).precio), 0);
+        }
+        function datosPersonas(c) {
+            if (personas === 2) {
+                const total = numero(c.precioParejas);
+                return { etiqueta: 'Para 2 personas, valor total', precio: c.precioParejas, boton: 'Reservar para 2 personas', mensaje: c.whatsappParejas,
+                    otros: 'El placer de relajarse en compañía, en pareja o con una amiga. ' + (total ? `Equivale a ${fmtPesos(total / 2)} por persona.` : 'Consultanos la tarifa para dos personas.') };
+            }
+            if (personas === 3) return { etiqueta: 'Grupo de 3 o 4 personas', precio: '', boton: 'Consultar tarifa para el grupo', mensaje: c.whatsappGrupo,
+                otros: 'Para compartir un día de descanso. Cada persona que se suma tiene descuento. Podemos atender hasta 4 personas.' };
+            const sep = valorPorSeparado(c), ahorro = sep - numero(c.precioIndividual);
+            return { etiqueta: 'Para 1 persona', precio: c.precioIndividual, boton: 'Reservar para 1 persona', mensaje: c.whatsappIndividual,
+                otros: ahorro > 0 ? `Por separado, las estaciones suman ${fmtPesos(sep)}. Con el circuito ahorrás ${fmtPesos(ahorro)}.` : '' };
+        }
+
+        function renderizarCircuitos() {
+            document.getElementById('lista-circuitos').innerHTML = D.circuitos.map((c, i) => {
+                const invertir = i % 2 === 1;
+                const estaciones = ESTACIONES.map(e => {
+                    const si = c.incluye.includes(e);
+                    return `<li class="estacion ${si ? 'estacion-si' : 'estacion-no'}">${si ? '<span aria-hidden="true">✓</span>' : ''}${e}<span class="sr-only">${si ? ' (incluida)' : ' (no incluida)'}</span></li>`;
+                }).join('');
+                const p = datosPersonas(c);
+                return `
+                <article class="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center py-14 ${i === 0 ? 'pt-0' : 'border-t border-oro/20'}" aria-labelledby="c-${c.id}">
+                    <div class="lg:col-span-5 ${invertir ? 'lg:order-2' : ''}"><div class="marco-oro">${crearBloqueImagen(D.medios[c.imagenKey], 'aspect-[5/4]')}</div></div>
+                    <div class="lg:col-span-7 ${invertir ? 'lg:order-1' : ''}">
+                        <p class="text-oro text-[0.95rem]">${c.subtitulo}, duración ${c.duracion}</p>
+                        <h3 id="c-${c.id}" class="font-display text-3xl sm:text-4xl text-marfil mt-2 tracking-wide">${c.nombre}</h3>
+                        <p class="mt-4 text-bruma text-lg max-w-prose">${c.descripcion}</p>
+                        <p class="mt-3 text-marfil max-w-prose"><span class="text-oro">Ideal para</span> ${c.idealPara}</p>
+                        <ul class="flex flex-wrap gap-2 mt-6" aria-label="Estaciones del circuito">${estaciones}</ul>
+                        <p class="mt-4 text-bruma text-[0.9rem]">Antes de reservar, revisá las contraindicaciones de cada estación en la <a href="#servicios" class="underline underline-offset-2 hover:text-oro">carta de servicios</a>.</p>
+                        <div class="mt-8 border border-oro/30 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
+                            <div>
+                                <p class="text-bruma text-[0.95rem]">${p.etiqueta}</p>
+                                <p class="font-display text-[2.4rem] leading-none ${p.precio ? 'text-oro-claro' : 'text-bruma'} mt-1">${p.precio || 'A consultar'}</p>
+                                <p class="mt-3 text-bruma text-[0.95rem]">${p.otros}</p>
+                            </div>
+                            <a href="${waUrl(p.mensaje)}" target="_blank" rel="noopener noreferrer" class="btn btn-oro sm:shrink-0">${p.boton}</a>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarServicios();
+            renderizarCircuitos();
+            document.querySelectorAll('input[name="personas"]').forEach(r => r.addEventListener('change', () => {
+                personas = Number(r.value);
+                renderizarCircuitos();
+                document.getElementById('aviso-personas').textContent =
+                    personas === 3 ? 'Mostrando circuitos para grupos de 3 o 4 personas.' : `Mostrando precios para ${personas} ${personas === 1 ? 'persona' : 'personas'}.`;
+            }));
+            document.getElementById('img-ritual-eclipse').innerHTML = crearBloqueImagen(D.medios.ritualEclipse, 'aspect-[3/4]');
+            document.getElementById('img-pack-fenix').innerHTML = crearBloqueImagen(D.medios.packFenix, 'aspect-[3/4]');
+
+            // Portada: si existe la foto, reemplaza el logo dentro del arco
+            const hero = D.medios.heroPrincipal;
+            if (hero && hero.video) {
+                const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const v = document.createElement('video');
+                Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: !quieto, preload: quieto ? 'none' : 'metadata', poster: hero.poster });
+                v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+                v.setAttribute('aria-label', hero.alt);
+                v.className = 'absolute inset-0 w-full h-full object-cover';
+                v.src = hero.video;
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'absolute bottom-4 right-4 z-10 w-11 h-11 rounded-full bg-noche/70 border border-oro/60 text-oro-claro flex items-center justify-center backdrop-blur-sm';
+                const icono = () => { b.innerHTML = v.paused ? '<svg viewBox="0 0 24 24" class="w-5 h-5 fill-current" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" class="w-5 h-5 fill-current" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+                    b.setAttribute('aria-label', v.paused ? 'Reproducir video de portada' : 'Pausar video de portada'); };
+                b.addEventListener('click', () => { v.paused ? v.play() : v.pause(); });
+                v.addEventListener('play', icono); v.addEventListener('pause', icono);
+                v.addEventListener('loadeddata', () => { document.getElementById('portal').replaceChildren(v, b); icono(); }, { once: true });
+                v.load();
+            } else if (hero) {
+                const foto = new Image();
+                foto.alt = hero.alt;
+                foto.className = 'absolute inset-0 w-full h-full object-cover';
+                if (hero.posicion) foto.style.objectPosition = hero.posicion;
+                foto.onload = () => document.getElementById('portal').replaceChildren(foto);
+                foto.src = hero.archivo;
+            }
+
+            // "Desde $X", calculado de los datos para que no se desactualice
+            const sesiones = Math.min(...D.servicios.map(s => numero(s.precio)).filter(Boolean));
+            const circuitos = Math.min(...D.circuitos.map(c => numero(c.precioIndividual)).filter(Boolean));
+            const fmt = n => '$' + n.toLocaleString('es-AR');
+            document.getElementById('linea-desde').textContent = `Sesiones desde ${fmt(sesiones)} y circuitos desde ${fmt(circuitos)}.`;
+
+            document.querySelectorAll('[data-bind]').forEach(el => { el.textContent = resolver(el.dataset.bind) ?? ''; });
+            document.querySelectorAll('[data-wa]').forEach(a => {
+                const msg = resolver(a.dataset.wa);
+                if (!msg) return;
+                a.href = waUrl(msg); a.target = '_blank'; a.rel = 'noopener noreferrer';
+            });
+
+            document.getElementById('dato-horarios').textContent = D.contacto.horarios;
+            document.getElementById('dato-direccion').textContent = D.contacto.direccion || 'Te la pasamos por WhatsApp al confirmar tu reserva.';
+            document.getElementById('dato-telefono').textContent = D.telefonoVisible;
+            if (D.contacto.googleMapsUrl) {
+                const m = document.getElementById('link-maps');
+                m.href = D.contacto.googleMapsUrl; m.classList.remove('hidden');
+            }
+            document.getElementById('anio-actual').textContent = new Date().getFullYear();
+
+            // Menú móvil
+            const btn = document.getElementById('menu-btn'), menu = document.getElementById('menu-movil');
+            const abrir = document.getElementById('ico-abrir'), cerrar = document.getElementById('ico-cerrar');
+            function alternar() {
+                const abierto = menu.classList.toggle('hidden') === false;
+                abrir.classList.toggle('hidden', abierto); cerrar.classList.toggle('hidden', !abierto);
+                btn.setAttribute('aria-expanded', String(abierto));
+                btn.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+            }
+            btn.addEventListener('click', alternar);
+            document.querySelectorAll('.enlace-movil').forEach(l => l.addEventListener('click', () => { if (!menu.classList.contains('hidden')) alternar(); }));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.classList.contains('hidden')) { alternar(); btn.focus(); } });
+        });
+    </script>
+</body>
+</html>
